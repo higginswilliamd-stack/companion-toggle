@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "June"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "Toggle an always-on AI companion between awake and parked. One click frees the GPU for gaming; one click brings the companion back. Fully configurable via a plain-text config file.",
+        "EnabledByDefault": true,
+        "Id": "com.william.companion-toggle",
+        "License": "MIT",
+        "Name": "Companion Toggle",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

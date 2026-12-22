@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# companion-park — park the companion: set the flag and run ON_PARK
+# (e.g. unload the model, so the GPU is free for gaming).
+set -eu
+CFG="${COMPANION_CONFIG:-$HOME/.config/companion-toggle/config}"
+# shellcheck source=/dev/null
+. "$CFG"
+mkdir -p "$(dirname "$STATE_FILE")"
+printf '%s\n' "$PARKED_STATE" > "$STATE_FILE"
+if [ -n "${ON_PARK:-}" ]; then
+  bash -c "$ON_PARK" || true
+fi
+echo "Companion parked. (companion-wake brings them back)"

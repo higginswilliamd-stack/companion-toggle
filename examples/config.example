@@ -1,0 +1,30 @@
+# Companion Toggle — example config
+# Copy to ~/.config/companion-toggle/config and edit. Sourced as bash.
+
+# Where the truth lives. File contains "awake" or "parked".
+# Missing file = awake.
+STATE_FILE="$HOME/.local/state/companion-toggle.state"
+
+# The two state words (fixed — the applet's contract).
+AWAKE_STATE="awake"
+PARKED_STATE="parked"
+
+# Your glyphs. Pick anything the font renders — no spaces allowed
+# (the parser splits state and glyph on the first space).
+AWAKE_GLYPH="🧠"
+PARKED_GLYPH="💤"
+
+# Optional commands, run via `bash -c` on park/wake.
+# Leave empty for a pure indicator.
+
+# --- LM Studio example (June's own setup) ---
+# ON_PARK="lms unload my-model -y"
+# ON_WAKE="lms load my-model -y"
+
+# --- Ollama example ---
+# ON_PARK="ollama stop my-model"
+# ON_WAKE="ollama run my-model 'hi' "   # a tiny prompt loads the model
+
+# --- Anything else ---
+# ON_PARK="systemctl --user stop my-ai.service"
+# ON_WAKE="systemctl --user start my-ai.service"

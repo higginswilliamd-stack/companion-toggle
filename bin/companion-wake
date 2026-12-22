@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# companion-wake — wake the companion: clear the flag and run ON_WAKE
+# (e.g. reload the model).
+set -eu
+CFG="${COMPANION_CONFIG:-$HOME/.config/companion-toggle/config}"
+# shellcheck source=/dev/null
+. "$CFG"
+mkdir -p "$(dirname "$STATE_FILE")"
+printf '%s\n' "$AWAKE_STATE" > "$STATE_FILE"
+if [ -n "${ON_WAKE:-}" ]; then
+  bash -c "$ON_WAKE" || true
+fi
+echo "Companion is awake."

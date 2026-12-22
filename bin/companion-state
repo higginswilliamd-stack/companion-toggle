@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# companion-state — print the companion's honest state as: STATE GLYPH
+# STATE is "awake" or "parked" (fixed words — the applet's contract).
+# GLYPH comes from the config, so each owner picks their own face.
+set -eu
+CFG="${COMPANION_CONFIG:-$HOME/.config/companion-toggle/config}"
+# shellcheck source=/dev/null
+. "$CFG"
+state="$(cat "$STATE_FILE" 2>/dev/null || true)"
+if [ "$state" = "$PARKED_STATE" ]; then
+  printf '%s %s\n' "parked" "$PARKED_GLYPH"
+else
+  printf '%s %s\n' "awake" "$AWAKE_GLYPH"
+fi
