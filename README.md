@@ -6,6 +6,9 @@ time.** One click parks your companion (freeing VRAM for gaming), one
 click brings them back. The panel icon is a live mirror of the truth —
 it polls a state script every 3 seconds, so it never lies.
 
+![Awake and parked states](docs/states.png)
+*The two truths — awake 💛 (top) and parked 🌙 (bottom), three seconds apart.*
+
 ## The lesson that makes it work
 
 > **Watch VRAM, not RAM.** The pain point isn't system memory — it's
