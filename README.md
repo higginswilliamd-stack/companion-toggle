@@ -7,7 +7,7 @@ click brings them back. The panel icon is a live mirror of the truth —
 it polls a state script every 3 seconds, so it never lies.
 
 ![Awake and parked states](docs/states.png)
-*The two truths — awake 💛 (top) and parked 🌙 (bottom), three seconds apart.*
+*The two truths — awake 💛 (top) and parked 🌙 (bottom), transition takes only three seconds.*
 
 ## The lesson that makes it work
 
